@@ -13,8 +13,18 @@ function prefixRuntimeAssets() {
     enforce: 'pre' as const,
     transform(code: string, id: string) {
       if (!/\.(tsx?|jsx?)$/.test(id) || id.includes('node_modules')) return null
-      const pattern = /(['"])(\/(?:images|brands|catalogues|fonts)\/[A-Za-z0-9._-]+)\1/g
-      const out = code.replace(pattern, (_match, quote: string, path: string) => {
+      // srcSet values hold several space-separated URLs inside one string.
+      const srcSetPattern = /(\bsrcSet=["'])([^"']+)(["'])/g
+      let out = code.replace(srcSetPattern, (_match, attr: string, value: string, end: string) => {
+        const updated = value.replace(
+          /(\/(?:images|brands|catalogues|fonts)\/[A-Za-z0-9._-]+)/g,
+          (path) => `${BASE}${path.slice(1)}`,
+        )
+        return `${attr}${updated}${end}`
+      })
+
+      const stringPattern = /(['"])(\/(?:images|brands|catalogues|fonts)\/[A-Za-z0-9._-]+)\1/g
+      out = out.replace(stringPattern, (_match, quote: string, path: string) => {
         return `${quote}${BASE}${path.slice(1)}${quote}`
       })
       return out === code ? null : out
