@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { useEffect } from 'react'
 import { SEO } from '../components/SEO'
 import { Reveal } from '../components/Reveal'
 import { SectionHead } from '../components/SectionHead'
@@ -26,6 +27,20 @@ const furnitureLinks = [
 export default function Home() {
   const featuredBrands = brands.filter((brand) => brand.featured)
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const hero = document.querySelector('.hero')
+    if (!hero) return
+
+    if (reduced) {
+      hero.classList.add('hero--reduced')
+      return
+    }
+
+    hero.classList.add('hero--animate')
+  }, [])
+
   return (
     <>
       <SEO
@@ -34,68 +49,47 @@ export default function Home() {
         path="/"
       />
 
-      <section className="hero">
+      <section className="hero" aria-label="Hero">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">Business &amp; workplace solutions</p>
             <h1>
-              Everything your business needs. <span className="hero__accent">One partner.</span>
+              <span className="hero-line">Everything your business needs.</span>
+              <span className="hero-line hero__accent">One partner.</span>
             </h1>
-            <p className="lead">
-              Technology, office essentials and workplace solutions that help businesses move
-              forward.
-            </p>
-
-            <div className="hero-actions">
-              <Link to="/solutions" className="btn btn--primary">
-                Explore our solutions
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </Link>
-              <Link to="/contact" className="btn btn--secondary">
-                Talk to our team
-              </Link>
+            <div className="hero-lead-wrap">
+              <p className="lead">
+                Technology, office essentials and workplace solutions that help businesses move
+                forward.
+              </p>
             </div>
-
-            <ul className="hero-proof">
-              <li>
-                <Check size={14} aria-hidden="true" />
-                Established 1994
-              </li>
-              <li>
-                <Check size={14} aria-hidden="true" />
-                Nairobi &amp; East Africa
-              </li>
-              <li>
-                <Check size={14} aria-hidden="true" />
-                Part of the Ramco Group
-              </li>
-            </ul>
+            <div className="hero-actions-wrap">
+              <div className="hero-actions">
+                <Link to="/solutions" className="btn btn--primary">
+                  Explore our solutions
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
+                <Link to="/contact" className="btn btn--secondary">
+                  Talk to our team
+                </Link>
+              </div>
+            </div>
           </div>
 
           <div className="hero-media">
             <figure className="hero-frame">
-              <span className="hero-tag">SAI Office / Kenya</span>
               <span className="img-frame">
                 <img
                   src="/images/hero-workspace-840.webp"
                   srcSet="/images/hero-workspace-560.webp 560w, /images/hero-workspace-840.webp 840w, /images/hero-workspace-1120.webp 1120w"
-                  sizes="(max-width: 1023px) 92vw, 46vw"
+                  sizes="(max-width: 1023px) 92vw, 48vw"
                   width="1120"
-                  height="1400"
-                  alt="A glass-walled meeting room with a long table in a modern office"
+                  height="750"
+                  alt="A bright, modern workplace with desks and collaborative seating"
                   loading="eager"
                   fetchPriority="high"
                 />
               </span>
-              <div className="hero-figure__stat">
-                <strong>48 hrs</strong>
-                <span>Delivery on orders, as published</span>
-              </div>
             </figure>
-            <div className="hero-caption">
-              <span>Workplace solutions</span>
-              <span>Nairobi, Kenya</span>
-            </div>
           </div>
         </div>
       </section>

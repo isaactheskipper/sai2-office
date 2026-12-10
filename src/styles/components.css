@@ -1891,3 +1891,141 @@ body.nav-open {
 .back-link:hover {
   color: var(--blue);
 }
+
+/* =========================================================
+   Hero entrance animation
+   ========================================================= */
+.hero-line {
+  opacity: 0;
+  transform: translateY(10px);
+  display: block;
+}
+
+.hero--animate .hero-line {
+  opacity: 1;
+  transform: none;
+  animation: hero-line-up var(--dur-slow) var(--ease) forwards;
+}
+
+.hero--animate .hero-line:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.hero--animate .hero-line:nth-child(2) {
+  animation-delay: 0.35s;
+}
+
+.hero-lead-wrap {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.hero--animate .hero-lead-wrap {
+  opacity: 1;
+  transform: none;
+  animation: hero-lead-up var(--dur-slow) var(--ease) forwards;
+  animation-delay: 0.55s;
+}
+
+.hero-actions-wrap {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.hero--animate .hero-actions-wrap {
+  opacity: 1;
+  transform: none;
+  animation: hero-actions-up var(--dur-slow) var(--ease) forwards;
+  animation-delay: 0.75s;
+}
+
+.hero-frame img {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+.hero--animate .hero-frame img {
+  opacity: 1;
+  transform: scale(1);
+  animation: hero-img-reveal 0.9s var(--ease) forwards;
+  animation-delay: 0.2s;
+}
+
+@keyframes hero-line-up {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-lead-up {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-actions-up {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-img-reveal {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero--reduced .hero-line,
+.hero--reduced .hero-lead-wrap,
+.hero--reduced .hero-actions-wrap,
+.hero--reduced .hero-frame img {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* =========================================================
+   Initial preloader
+   ========================================================= */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  transition: opacity 0.5s var(--ease);
+}
+
+.preloader__inner img {
+  width: auto;
+  height: 40px;
+  display: block;
+  opacity: 0;
+  animation: preloader-mark 0.7s var(--ease) forwards;
+}
+
+@keyframes preloader-mark {
+  to {
+    opacity: 1;
+  }
+}
+
+.page-loader {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+  padding: var(--gutter);
+  gap: 14px;
+}
+
+.page-loader__brand img {
+  width: auto;
+  height: 32px;
+  display: block;
+  opacity: 0;
+  animation: preloader-mark 0.7s var(--ease) forwards;
+}

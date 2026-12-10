@@ -41,6 +41,12 @@
   --fs-small: 0.875rem;
   --fs-xs: 0.8125rem;
 
+  /* Hero typography — four primary sizes only */
+  --fs-hero: clamp(3.2rem, 2.2rem + 5.5vw, 5.6rem);
+  --fs-hero-lead: clamp(1.05rem, 1rem + 0.2vw, 1.15rem);
+  --fs-hero-meta: clamp(0.9rem, 0.85rem + 0.1vw, 0.95rem);
+  --fs-hero-small: 0.8125rem;
+
   /* Layout */
   --container: 1280px;
   --container-wide: 1440px;
