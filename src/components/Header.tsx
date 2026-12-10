@@ -15,6 +15,11 @@ export function Header() {
   const location = useLocation()
   const routeKey = location.key
 
+  const isHero = (() => {
+    const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+    return location.pathname === '/' || location.pathname === base || location.pathname === `${base}/`
+  })()
+
   const openMenu = menu && menu.route === routeKey ? menu.key : null
   const mobileOpen = mobileRoute === routeKey
 
@@ -80,7 +85,7 @@ export function Header() {
 
   return (
     <>
-      <header ref={headerRef} className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+      <header ref={headerRef} className={`site-header${scrolled ? ' is-scrolled' : ''}${isHero ? ' header--hero' : ''}`}>
         <div className="container header-inner">
           <Link to="/" className="brand" aria-label="SAI Office Kenya — home">
             <img

@@ -1,80 +1,190 @@
 /* =========================================================
-   Home — hero
+   Home — hero (cinematic full-screen)
    ========================================================= */
 .hero {
   position: relative;
-  padding-block: clamp(40px, 5vw, 72px) clamp(64px, 7vw, 104px);
-  background: var(--paper);
   overflow: hidden;
+  background: var(--paper);
+  /* Full initial viewport height; dvh where supported for mobile address bars. */
+  min-height: 100vh;
+  height: 100dvh;
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
-  gap: clamp(40px, 5vw, 80px);
-  align-items: center;
+@supports not (height: 100dvh) {
+  .hero {
+    height: 100vh;
+  }
 }
 
-.hero-copy {
+.hero__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero__bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  display: block;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  /* Restrained navy tint + dark overlay so white copy stays legible. */
+  background:
+    linear-gradient(180deg, rgba(7, 59, 101, 0.30) 0%, rgba(7, 59, 101, 0.55) 100%),
+    linear-gradient(180deg, rgba(4, 31, 53, 0.25) 0%, rgba(4, 31, 53, 0.45) 100%);
+}
+
+/* Content layer sits above the overlay. */
+.hero__content {
   position: relative;
-  padding-block: 8px;
-  max-width: 52ch;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--gutter);
+  padding-bottom: clamp(40px, 6vw, 92px);
+  color: var(--white);
 }
 
-.hero h1 {
-  margin: 0 0 22px 0;
+.hero__headline {
+  margin-bottom: 10px;
+}
+
+.hero__headline h1 {
+  margin: 0;
   font-size: var(--fs-hero);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
   font-weight: 600;
+  color: var(--white);
+  max-width: 60ch;
+  text-wrap: balance;
+}
+
+.hero-line {
+  display: block;
 }
 
 .hero__accent {
   color: var(--blue);
 }
 
-.hero .lead {
-  margin: 0 0 34px 0;
+.hero__aside {
+  margin-left: auto;
+  max-width: 42ch;
+  text-align: right;
+}
+
+.hero-lead {
+  margin: 0 0 18px 0;
   font-size: var(--fs-hero-lead);
-  line-height: 1.6;
-  color: var(--ink-2);
-  max-width: 44ch;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .hero-actions {
   display: flex;
-  flex-wrap: wrap;
   gap: 12px;
-  margin-top: 6px;
+  justify-content: flex-end;
 }
 
-.hero-media {
-  position: relative;
-  min-width: 0;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.btn--hero {
+  background: var(--blue);
+  color: var(--white);
+  border-color: transparent;
 }
 
-.hero-frame {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.hero-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 38%;
-  display: block;
+.btn--hero:hover {
+  background: var(--blue-700);
+  color: var(--white);
 }
 
 /* =========================================================
-   Home — capabilities
+   Hero entrance animation
    ========================================================= */
+.hero-line {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.hero--animate .hero-line {
+  opacity: 1;
+  transform: none;
+  animation: hero-line-up var(--dur-slow) var(--ease) forwards;
+}
+
+.hero--animate .hero-line:nth-child(1) {
+  animation-delay: 0.15s;
+}
+.hero--animate .hero-line:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.hero--animate .hero-line:nth-child(3) {
+  animation-delay: 0.65s;
+}
+
+.hero__aside {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.hero--animate .hero__aside {
+  opacity: 1;
+  transform: none;
+  animation: hero-aside-up var(--dur-slow) var(--ease) forwards;
+  animation-delay: 0.9s;
+}
+
+.hero__bg {
+  opacity: 0;
+  transform: scale(1.04);
+}
+
+.hero--animate .hero__bg {
+  opacity: 1;
+  transform: scale(1);
+  animation: hero-bg-reveal 1.1s var(--ease) forwards;
+  animation-delay: 0.1s;
+}
+
+@keyframes hero-line-up {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-aside-up {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-bg-reveal {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero--reduced .hero-line,
+.hero--reduced .hero__aside,
+.hero--reduced .hero__bg {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
 .capabilities {
   border-block: 1px solid var(--line);
   background: var(--white);
@@ -1301,22 +1411,14 @@
     gap: 16px;
   }
 
-  .hero-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 44px;
-  }
-
   .hero h1 {
-    max-width: 17ch;
+    max-width: 20ch;
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
   }
 
-  .hero-media {
-    max-width: 700px;
-  }
-
-  .hero-frame img {
-    aspect-ratio: 16 / 9;
-    max-height: none;
+  .hero__aside {
+    max-width: 36ch;
+    text-align: right;
   }
 
   .capability-grid {
@@ -1524,17 +1626,29 @@
   }
 
   .hero h1 {
-    font-size: clamp(2.35rem, 10.5vw, 3.1rem);
-    max-width: 18ch;
+    font-size: clamp(2.1rem, 10vw, 3rem);
+    max-width: 24ch;
+  }
+
+  .hero__content {
+    padding: clamp(16px, 5vw, 24px);
+    padding-bottom: clamp(32px, 6vw, 64px);
+  }
+
+  .hero__aside {
+    margin-left: 0;
+    max-width: 100%;
+    text-align: left;
+    margin-top: 10px;
   }
 
   .hero-actions {
-    flex-direction: column;
-    align-items: stretch;
+    justify-content: flex-start;
+    flex-wrap: wrap;
   }
 
   .hero-actions .btn {
-    width: 100%;
+    width: auto;
   }
 
   .capability {

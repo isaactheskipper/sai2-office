@@ -49,47 +49,42 @@ export default function Home() {
         path="/"
       />
 
-      <section className="hero" aria-label="Hero">
-        <div className="container hero-grid">
-          <div className="hero-copy">
+      <section className="hero hero--cinematic" aria-label="Hero">
+        <div className="hero__media">
+          <img
+            src="/images/open-office-1200.webp"
+            srcSet="/images/open-office-600.webp 600w, /images/open-office-900.webp 900w, /images/open-office-1200.webp 1200w"
+            sizes="100vw"
+            width="1200"
+            height="800"
+            alt="A bright, modern open-plan office workspace"
+            loading="eager"
+            fetchPriority="high"
+            className="hero__bg"
+          />
+          <div className="hero__overlay" aria-hidden="true" />
+        </div>
+
+        <div className="hero__content">
+          <div className="hero__headline">
             <h1>
-              <span className="hero-line">Everything your business needs.</span>
-              <span className="hero-line hero__accent">One partner.</span>
+              <span className="hero-line">Powering the</span>
+              <span className="hero-line">modern</span>
+              <span className="hero-line hero__accent">workplace.</span>
             </h1>
-            <div className="hero-lead-wrap">
-              <p className="lead">
-                Technology, office essentials and workplace solutions that help businesses move
-                forward.
-              </p>
-            </div>
-            <div className="hero-actions-wrap">
-              <div className="hero-actions">
-                <Link to="/solutions" className="btn btn--primary">
-                  Explore our solutions
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </Link>
-                <Link to="/contact" className="btn btn--secondary">
-                  Talk to our team
-                </Link>
-              </div>
-            </div>
           </div>
 
-          <div className="hero-media">
-            <figure className="hero-frame">
-              <span className="img-frame">
-                <img
-                  src="/images/hero-workspace-840.webp"
-                  srcSet="/images/hero-workspace-560.webp 560w, /images/hero-workspace-840.webp 840w, /images/hero-workspace-1120.webp 1120w"
-                  sizes="(max-width: 1023px) 92vw, 48vw"
-                  width="1120"
-                  height="750"
-                  alt="A bright, modern workplace with desks and collaborative seating"
-                  loading="eager"
-                  fetchPriority="high"
-                />
-              </span>
-            </figure>
+          <div className="hero__aside">
+            <p className="hero-lead">
+              Business technology, workplace products and integrated solutions —
+              supplied and supported for the way your teams actually work.
+            </p>
+            <div className="hero-actions">
+              <Link to="/solutions" className="btn btn--primary btn--hero">
+                Explore our solutions
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
